@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+._*
+.DS_Store
+
+# Local competition data, extracted features, and submissions.
+data/
+features/
+artifacts/
+outputs/
+*.npy
+*.npz
+*.pkl
+*.csv
+*.pt
+*.pth
+

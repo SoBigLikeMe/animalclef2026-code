@@ -1,0 +1,62 @@
+{
+  "submission_artifact": "variant_SalamanderID2025_projector_ensemble_minvote2_target36_max4_c470_s356.csv",
+  "scores": {
+    "public_ari": 0.26227,
+    "private_score": 0.28905,
+    "official_rank": 63,
+    "public_test_fraction": "48%"
+  },
+  "components": {
+    "SeaTurtleID2022": {
+      "type": "artifact_input",
+      "description": "Official exact baseline clustering artifact retained."
+    },
+    "LynxID2025": {
+      "type": "artifact_input",
+      "description": "Best available Lynx clustering artifact retained; projector variant was not used."
+    },
+    "TexasHornedLizards": {
+      "type": "unsupervised_feature_fusion",
+      "mega_weight": 0.85,
+      "general_reid_weight": 0.15,
+      "clusterer": "AgglomerativeClustering",
+      "linkage": "average",
+      "metric": "precomputed",
+      "distance_threshold": 0.27
+    },
+    "SalamanderID2025": {
+      "type": "projector_orb_edge_ensemble",
+      "projector": {
+        "input": "MegaDescriptor + general ReID",
+        "hidden_dim": 1024,
+        "embedding_dim": 512,
+        "dropout": 0.2,
+        "loss": "CE + 0.5 * batch-hard triplet",
+        "triplet_margin": 0.25,
+        "epochs": 30,
+        "batch_p": 32,
+        "batch_k": 2,
+        "learning_rate": 0.001
+      },
+      "edge_classifier": {
+        "model": "RandomForestClassifier",
+        "n_estimators": 700,
+        "max_depth": 7,
+        "min_samples_leaf": 6,
+        "class_weight": "balanced_subsample",
+        "candidate_topk": 40
+      },
+      "ensemble": {
+        "seeds": [42, 2026, 3407],
+        "min_votes": 2,
+        "target_merge": 36,
+        "max_cluster_size": 4
+      },
+      "recorded_output_structure": {
+        "clusters": 470,
+        "singletons": 356
+      }
+    }
+  }
+}
+
