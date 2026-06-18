@@ -1,9 +1,7 @@
 # AnimalCLEF 2026 Code Extract
 
 This folder contains usable code reconstructed and cleaned from the local
-AnimalCLEF 2026 experiment records under `paper/`.  It is intended as a
-publishable code package for the participant paper, not as a verbatim dump of
-every notebook/log fragment.
+AnimalCLEF 2026 experiment records under `paper/`.
 
 The final paper system used species-wise components:
 
